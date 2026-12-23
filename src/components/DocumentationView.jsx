@@ -184,7 +184,7 @@ export function DocumentationView({
                   className="w-full px-4 py-2.5 bg-sky-400 hover:bg-sky-300 text-slate-950 font-bold text-xs rounded-lg shadow-sm transition-colors inline-flex items-center justify-center gap-2 cursor-pointer"
                 >
                   <IconNetwork size={15} />
-                  <span>Explorer la Topologie PT</span>
+                  <span>Explorer la Topologie</span>
                 </button>
 
                 <div className="flex items-center gap-1.5">
