@@ -1,0 +1,259 @@
+@import "tailwindcss";
+
+:root,
+[data-theme="light"] {
+  --pt-bg-app: #f1f5f9;
+  --pt-bg-surface: #ffffff;
+  --pt-bg-surface-muted: #f8fafc;
+  --pt-bg-chrome: #edf2f6;
+  --pt-bg-chrome-deep: #dfe7ee;
+  --pt-border-chrome: #c3d0db;
+  --pt-border-subtle: #e2e8f0;
+  --pt-text-primary: #0f172a;
+  --pt-text-secondary: #334155;
+  --pt-text-muted: #64748b;
+  --pt-accent: #005073;
+  --pt-accent-hover: #003b57;
+  --pt-btn-bg: #ffffff;
+  --pt-btn-hover: #f1f5f9;
+  --pt-btn-border: #cbd5e1;
+  --pt-btn-text: #334155;
+  --pt-btn-active-bg: #e0f2fe;
+  --pt-btn-active-border: #0284c7;
+  --pt-btn-active-text: #005073;
+  --pt-scroll-thumb: rgba(100, 116, 139, 0.4);
+  --pt-scroll-thumb-hover: rgba(71, 85, 105, 0.7);
+}
+
+[data-theme="dark"] {
+  --pt-bg-app: #0b1220;
+  --pt-bg-surface: #121c2d;
+  --pt-bg-surface-muted: #172338;
+  --pt-bg-chrome: #111a29;
+  --pt-bg-chrome-deep: #0d1522;
+  --pt-border-chrome: #25344b;
+  --pt-border-subtle: #223047;
+  --pt-text-primary: #f1f5f9;
+  --pt-text-secondary: #cbd5e1;
+  --pt-text-muted: #94a3b8;
+  --pt-accent: #0ea5e9;
+  --pt-accent-hover: #0284c7;
+  --pt-btn-bg: #172338;
+  --pt-btn-hover: #1e2d47;
+  --pt-btn-border: #2e405c;
+  --pt-btn-text: #e2e8f0;
+  --pt-btn-active-bg: rgba(14, 165, 233, 0.18);
+  --pt-btn-active-border: #38bdf8;
+  --pt-btn-active-text: #7dd3fc;
+  --pt-scroll-thumb: rgba(148, 163, 184, 0.35);
+  --pt-scroll-thumb-hover: rgba(148, 163, 184, 0.6);
+}
+
+[data-theme="midnight"] {
+  --pt-bg-app: #04101c;
+  --pt-bg-surface: #081b2e;
+  --pt-bg-surface-muted: #0d253d;
+  --pt-bg-chrome: #071728;
+  --pt-bg-chrome-deep: #05111e;
+  --pt-border-chrome: #183a5c;
+  --pt-border-subtle: #153352;
+  --pt-text-primary: #f0f9ff;
+  --pt-text-secondary: #bae6fd;
+  --pt-text-muted: #7dd3fc;
+  --pt-accent: #00bceb;
+  --pt-accent-hover: #0284c7;
+  --pt-btn-bg: #0c233b;
+  --pt-btn-hover: #123152;
+  --pt-btn-border: #1e4976;
+  --pt-btn-text: #e0f2fe;
+  --pt-btn-active-bg: rgba(0, 188, 235, 0.22);
+  --pt-btn-active-border: #00bceb;
+  --pt-btn-active-text: #7dd3fc;
+  --pt-scroll-thumb: rgba(56, 189, 248, 0.32);
+  --pt-scroll-thumb-hover: rgba(56, 189, 248, 0.58);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background-color: var(--pt-bg-app);
+  color: var(--pt-text-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Failsafe on images */
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+img.pt-logo-icon {
+  max-height: 22px !important;
+  max-width: 92px !important;
+  height: 20px !important;
+  width: auto !important;
+  object-fit: contain !important;
+  display: inline-block !important;
+}
+
+img.pt-stack-icon {
+  max-height: 16px !important;
+  max-width: 24px !important;
+  height: 16px !important;
+  width: auto !important;
+  object-fit: contain !important;
+}
+
+/* Cisco Packet Tracer Blueprint Grid (Light Mode) */
+.pt-blueprint-grid {
+  background-color: #f8fafc;
+  background-image:
+    linear-gradient(rgba(148, 163, 184, 0.14) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(148, 163, 184, 0.14) 1px, transparent 1px),
+    linear-gradient(rgba(100, 116, 139, 0.24) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(100, 116, 139, 0.24) 1px, transparent 1px);
+  background-size: 20px 20px, 20px 20px, 100px 100px, 100px 100px;
+  background-position: -1px -1px;
+}
+
+/* Dark NOC Blueprint Grid */
+.pt-dark-grid {
+  background-color: #0b1220;
+  background-image:
+    linear-gradient(rgba(148, 163, 184, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(148, 163, 184, 0.06) 1px, transparent 1px),
+    linear-gradient(rgba(148, 163, 184, 0.14) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(148, 163, 184, 0.14) 1px, transparent 1px);
+  background-size: 20px 20px, 20px 20px, 100px 100px, 100px 100px;
+  background-position: -1px -1px;
+}
+
+/* Cisco Midnight Telemetry Grid */
+.pt-midnight-grid {
+  background-color: #04101c;
+  background-image:
+    linear-gradient(rgba(0, 188, 235, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 188, 235, 0.07) 1px, transparent 1px),
+    linear-gradient(rgba(0, 188, 235, 0.16) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 188, 235, 0.16) 1px, transparent 1px);
+  background-size: 20px 20px, 20px 20px, 100px 100px, 100px 100px;
+  background-position: -1px -1px;
+}
+
+/* Executive Cisco Navy blueprint banner pattern */
+.pt-hero-grid {
+  background-color: #0b2239;
+  background-image:
+    linear-gradient(rgba(0, 188, 235, 0.09) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 188, 235, 0.09) 1px, transparent 1px),
+    linear-gradient(120deg, #0b2239 0%, #003b59 55%, #005073 100%);
+  background-size: 24px 24px, 24px 24px, 100% 100%;
+}
+
+[data-theme="dark"] .pt-hero-grid {
+  background-color: #0c192b;
+  background-image:
+    linear-gradient(rgba(56, 189, 248, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(56, 189, 248, 0.07) 1px, transparent 1px),
+    linear-gradient(120deg, #0c192b 0%, #0e2a42 55%, #073b54 100%);
+}
+
+[data-theme="midnight"] .pt-hero-grid {
+  background-color: #051629;
+  background-image:
+    linear-gradient(rgba(0, 188, 235, 0.13) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 188, 235, 0.13) 1px, transparent 1px),
+    linear-gradient(120deg, #041322 0%, #072947 55%, #004e73 100%);
+}
+
+/* Custom sleek scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--pt-scroll-thumb);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--pt-scroll-thumb-hover);
+}
+
+/* Monospace / CLI font */
+.font-cli,
+.font-mono {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+/* Animations */
+@keyframes led-blink {
+  0%, 100% {
+    opacity: 1;
+    filter: drop-shadow(0 0 3px rgba(34, 197, 94, 0.85));
+  }
+  50% {
+    opacity: 0.45;
+    filter: drop-shadow(0 0 1px rgba(34, 197, 94, 0.4));
+  }
+}
+
+@keyframes modal-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-led {
+  animation: led-blink 1.8s ease-in-out infinite;
+}
+
+.animate-fade-in {
+  animation: modal-in 0.16s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Packet Tracer Toolbar Button (Theme-aware) */
+.pt-btn-tool {
+  background: var(--pt-btn-bg);
+  border: 1px solid var(--pt-btn-border);
+  border-radius: 6px;
+  padding: 6px 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  cursor: pointer;
+  color: var(--pt-btn-text);
+  font-size: 12px;
+  font-weight: 600;
+  box-shadow: 0 1px 1px rgba(15, 23, 42, 0.04);
+  transition: all 0.12s ease;
+}
+
+.pt-btn-tool:hover {
+  background: var(--pt-btn-hover);
+}
+
+.pt-btn-tool:active,
+.pt-btn-tool.active {
+  background: var(--pt-btn-active-bg);
+  border-color: var(--pt-btn-active-border);
+  color: var(--pt-btn-active-text);
+}
